@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Book Information</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .book-details {
+            margin: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            width: 300px;
+        }
+        .book-details h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .book-details p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Book Information</h1>
+    <div id="bookList"></div>
+
+    <script>
+        function loadBookInformation() {
+            var xhttp = new XMLHttpRequest();
+            xhttp.onreadystatechange = function() {
+                if (this.readyState == 4 && this.status == 200) {
+                    var xmlDoc = this.responseXML;
+                    var books = xmlDoc.getElementsByTagName("Book");
+                    var booksHTML = "";
+
+                    for (var i = 0; i < books.length; i++) {
+                        var title = books[i].getElementsByTagName("Title")[0].childNodes[0].nodeValue;
+                        var author = books[i].getElementsByTagName("Author")[0].childNodes[0].nodeValue;
+                        var isbn = books[i].getElementsByTagName("ISBN")[0].childNodes[0].nodeValue;
+                        var publisher = books[i].getElementsByTagName("Publisher")[0].childNodes[0].nodeValue;
+                        var edition = books[i].getElementsByTagName("Edition")[0].childNodes[0].nodeValue;
+                        var price = books[i].getElementsByTagName("Price")[0].childNodes[0].nodeValue;
+
+                        booksHTML += `
+                        <div class="book-details">
+                            <h2>${title}</h2>
+                            <p><strong>Author:</strong> ${author}</p>
+                            <p><strong>ISBN:</strong> ${isbn}</p>
+                            <p><strong>Publisher:</strong> ${publisher}</p>
+                            <p><strong>Edition:</strong> ${edition}</p>
+                            <p><strong>Price:</strong> $${price}</p>
+                        </div>
+                        `;
+                    }
+
+                    document.getElementById("bookList").innerHTML = booksHTML;
+                }
+            };
+            xhttp.open("GET","book.xml",true);
+            xhttp.send();
+        }
+
+        window.onload = function(){
+            loadBookInformation();
+        };
+    </script>
+</body>
+</html>
